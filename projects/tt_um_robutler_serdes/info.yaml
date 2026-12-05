@@ -1,0 +1,57 @@
+# Tiny Tapeout project information
+project:
+  title:        "SerDes with on-chip eye monitor"      # Project title
+  author:       "Robutler"      # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "PRBS-7 link over an on-chip channel with a 2D eye monitor: sampling phase x slicer threshold, error count per point"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     10000000      # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies?
+  tiles: "micro"          # micro: a quarter-size experimental tile (clk, rst_n, ui_in, uo_out only)
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_robutler_serdes"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "serdes_fast.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "threshold[0] / data[0] / read select"
+  ui[1]: "threshold[1] / data[1]"
+  ui[2]: "threshold[2] / data[2]"
+  ui[3]: "threshold[3] / data[3]"
+  ui[4]: "threshold[4] / data[4]"
+  ui[5]: "threshold[5] / register address"
+  ui[6]: "write"
+  ui[7]: "window"
+
+  # Outputs
+  uo[0]: "count[0]"
+  uo[1]: "count[1]"
+  uo[2]: "count[2]"
+  uo[3]: "count[3]"
+  uo[4]: "count[4]"
+  uo[5]: "count[5] / window open"
+  uo[6]: "count[6] / overflow"
+  uo[7]: "count[7] / zero (lock)"
+
+  # Bidirectional pins
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
